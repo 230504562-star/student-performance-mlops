@@ -1,0 +1,24 @@
+# Central configuration for the whole pipeline.
+# Change values here instead of editing code (good for reproducibility).
+
+data:
+  raw_path: data/raw/student-mat.csv
+  processed_dir: data/processed
+  reference_path: data/processed/reference.csv   # used later for drift detection
+  test_size: 0.2
+  random_state: 42
+  # true  -> model also uses G1/G2 (mid-semester grades): more accurate
+  # false -> "early warning" mode, predicts before any exam is taken
+  use_period_grades: true
+
+model:
+  target: G3            # final grade, 0-20
+  pass_threshold: 10    # G3 >= 10 means "pass"
+  n_trials: 30          # Optuna tuning trials
+  experiment_name: student-performance
+  registered_name: student-performance-model
+  output_path: models/model.joblib
+
+monitoring:
+  drift_threshold: 0.15  # share of drifted features (~5 of 32) that triggers retraining
+  p_value: 0.05

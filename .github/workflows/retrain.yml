@@ -1,0 +1,21 @@
+# Weekly drift check -> retrain if the data changed.
+name: Scheduled drift check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install poetry && poetry install --with ml
+      - name: Pull data with DVC
+        run: poetry run dvc pull || echo "configure a DVC remote first"
+      - name: Check drift and retrain if needed
+        run: poetry run python -m student_perf.monitoring.retrain data/production/labelled.csv

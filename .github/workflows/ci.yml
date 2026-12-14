@@ -1,0 +1,51 @@
+# CI/CD: on every push -> lint, test, train, build the Docker image.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install poetry
+          poetry install --with dev,ml
+      - name: Lint
+        run: poetry run ruff check src tests
+      - name: Run pipeline (download -> validate -> prepare -> train)
+        run: |
+          poetry run python -m student_perf.data.download
+          poetry run python -m student_perf.data.validate
+          poetry run python -m student_perf.data.prepare
+          poetry run python -m student_perf.train
+      - name: Tests
+        run: poetry run pytest -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: models/model.joblib
+
+  build-image:
+    needs: test-and-train
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: model
+          path: models
+      - name: Build Docker image
+        run: docker build -t student-performance-api:${{ github.sha }} .
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name api student-performance-api:${{ github.sha }}
+          sleep 8
+          curl --fail http://localhost:8000/health

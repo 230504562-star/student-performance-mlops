@@ -1,0 +1,102 @@
+[
+  {
+    "expectation": "expect_columns_to_exist",
+    "success": true,
+    "detail": "missing=[]"
+  },
+  {
+    "expectation": "expect_row_count_at_least_100",
+    "success": true,
+    "detail": "rows=395"
+  },
+  {
+    "expectation": "expect_no_null_values",
+    "success": true,
+    "detail": "nulls=0"
+  },
+  {
+    "expectation": "expect_age_between_15_22",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_Medu_between_0_4",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_Fedu_between_0_4",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_traveltime_between_1_4",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_studytime_between_1_4",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_failures_between_0_4",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_famrel_between_1_5",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_freetime_between_1_5",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_goout_between_1_5",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_Dalc_between_1_5",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_Walc_between_1_5",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_health_between_1_5",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_absences_between_0_93",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_G1_between_0_20",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_G2_between_0_20",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_G3_between_0_20",
+    "success": true,
+    "detail": "out_of_range=0"
+  },
+  {
+    "expectation": "expect_sex_in_set_F_M",
+    "success": true,
+    "detail": "invalid=0"
+  }
+]

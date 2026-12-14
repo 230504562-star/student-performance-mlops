@@ -1,0 +1,46 @@
+# DVC pipeline: `dvc repro` runs only the stages whose inputs changed.
+# `dvc dag` draws this pipeline as a graph.
+stages:
+  download:
+    cmd: python -m student_perf.data.download
+    outs:
+      - data/raw/student-mat.csv
+
+  validate:
+    cmd: python -m student_perf.data.validate
+    deps:
+      - data/raw/student-mat.csv
+      - src/student_perf/data/validate.py
+    outs:
+      - reports/validation.json:
+          cache: false
+
+  prepare:
+    cmd: python -m student_perf.data.prepare
+    deps:
+      - data/raw/student-mat.csv
+      - reports/validation.json
+      - src/student_perf/data/prepare.py
+    params:
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/reference.csv
+
+  train:
+    cmd: python -m student_perf.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/student_perf/train.py
+      - src/student_perf/features.py
+    params:
+      - data.use_period_grades
+      - model
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false

@@ -1,0 +1,14 @@
+{
+  "model": "random_forest",
+  "params": {
+    "n_estimators": 215,
+    "max_depth": 9,
+    "min_samples_leaf": 4
+  },
+  "mae": 1.0362396625269643,
+  "rmse": 1.5908104157973901,
+  "r2": 0.8739930747969709,
+  "pass_accuracy": 0.8227848101265823,
+  "pass_f1": 0.851063829787234,
+  "cv_mae": 1.0020925313806142
+}

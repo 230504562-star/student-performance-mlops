@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlflow.db
+# data and models are tracked by DVC, not git
+/data/raw/*.csv
+/data/processed/
+/data/production/
+/models/*.joblib
+reports/drift_report.html

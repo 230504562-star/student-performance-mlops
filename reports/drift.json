@@ -1,0 +1,175 @@
+{
+  "drifted_share": 0.219,
+  "dataset_drift": true,
+  "drifted_columns": [
+    "studytime",
+    "failures",
+    "goout",
+    "absences",
+    "G1",
+    "G2",
+    "higher"
+  ],
+  "columns": {
+    "age": {
+      "test": "ks",
+      "p_value": 0.9998597069746826,
+      "drifted": false
+    },
+    "Medu": {
+      "test": "ks",
+      "p_value": 0.9966452078021502,
+      "drifted": false
+    },
+    "Fedu": {
+      "test": "ks",
+      "p_value": 0.9779877434530706,
+      "drifted": false
+    },
+    "traveltime": {
+      "test": "ks",
+      "p_value": 0.9933641782043096,
+      "drifted": false
+    },
+    "studytime": {
+      "test": "ks",
+      "p_value": 1.5922061265011378e-48,
+      "drifted": true
+    },
+    "failures": {
+      "test": "ks",
+      "p_value": 4.3147975997907626e-103,
+      "drifted": true
+    },
+    "famrel": {
+      "test": "ks",
+      "p_value": 0.9638855663763092,
+      "drifted": false
+    },
+    "freetime": {
+      "test": "ks",
+      "p_value": 0.9737404136862877,
+      "drifted": false
+    },
+    "goout": {
+      "test": "ks",
+      "p_value": 3.698522767700255e-68,
+      "drifted": true
+    },
+    "Dalc": {
+      "test": "ks",
+      "p_value": 0.404987788694603,
+      "drifted": false
+    },
+    "Walc": {
+      "test": "ks",
+      "p_value": 0.6232157351647604,
+      "drifted": false
+    },
+    "health": {
+      "test": "ks",
+      "p_value": 0.41879545549082076,
+      "drifted": false
+    },
+    "absences": {
+      "test": "ks",
+      "p_value": 2.0828451369108216e-120,
+      "drifted": true
+    },
+    "G1": {
+      "test": "ks",
+      "p_value": 6.324680622050059e-38,
+      "drifted": true
+    },
+    "G2": {
+      "test": "ks",
+      "p_value": 2.0934712852104925e-40,
+      "drifted": true
+    },
+    "school": {
+      "test": "chi2",
+      "p_value": 0.4460638575741809,
+      "drifted": false
+    },
+    "sex": {
+      "test": "chi2",
+      "p_value": 1.0,
+      "drifted": false
+    },
+    "address": {
+      "test": "chi2",
+      "p_value": 0.4687424978787066,
+      "drifted": false
+    },
+    "famsize": {
+      "test": "chi2",
+      "p_value": 0.16953495532140386,
+      "drifted": false
+    },
+    "Pstatus": {
+      "test": "chi2",
+      "p_value": 1.0,
+      "drifted": false
+    },
+    "Mjob": {
+      "test": "chi2",
+      "p_value": 0.982407036262261,
+      "drifted": false
+    },
+    "Fjob": {
+      "test": "chi2",
+      "p_value": 0.319508709817242,
+      "drifted": false
+    },
+    "reason": {
+      "test": "chi2",
+      "p_value": 0.32482448322174773,
+      "drifted": false
+    },
+    "guardian": {
+      "test": "chi2",
+      "p_value": 0.9706687826914597,
+      "drifted": false
+    },
+    "schoolsup": {
+      "test": "chi2",
+      "p_value": 0.8359930615248512,
+      "drifted": false
+    },
+    "famsup": {
+      "test": "chi2",
+      "p_value": 0.705521227569078,
+      "drifted": false
+    },
+    "paid": {
+      "test": "chi2",
+      "p_value": 0.5004065235833306,
+      "drifted": false
+    },
+    "activities": {
+      "test": "chi2",
+      "p_value": 0.29235379905416836,
+      "drifted": false
+    },
+    "nursery": {
+      "test": "chi2",
+      "p_value": 0.22988356344289973,
+      "drifted": false
+    },
+    "higher": {
+      "test": "chi2",
+      "p_value": 1.1885111406782899e-85,
+      "drifted": true
+    },
+    "internet": {
+      "test": "chi2",
+      "p_value": 0.7735263732202009,
+      "drifted": false
+    },
+    "romantic": {
+      "test": "chi2",
+      "p_value": 0.9466863014008178,
+      "drifted": false
+    }
+  }
+}
